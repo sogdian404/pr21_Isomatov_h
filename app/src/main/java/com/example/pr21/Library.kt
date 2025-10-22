@@ -27,7 +27,7 @@ class Library : AppCompatActivity() {
         {
             val type = object : TypeToken<List<Book>>(){}.type
             val savedBooks = Gson().fromJson<List<Book>>(json, type)
-            val adapter = ArrayAdapter(this,android.R.layout.simple_list_item_1,savedBooks.map { it.title })
+            val adapter = ArrayAdapter(this,android.R.layout.simple_list_item_1,savedBooks.map { "Название: "+it.title+ " | Вымисел: " + it.isFiction +" | Страниц: "+ it.pageCount})
             listView.adapter = adapter
         }
         else{
